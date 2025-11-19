@@ -29,9 +29,9 @@ class Database
         // Si aucune connexion n'existe encore, on l'initialise
         if (!self::$pdo) {
             // Paramètres de connexion
-            $dsn = 'mysql:host=localhost;dbname=mvc;charset=utf8mb4';
-            $user = 'root';
-            $pass = '';
+            $dsn = "mysql:host=localhost;dbname=mvc;charset=utf8mb4";
+            $user = $_ENV['DB_USER'];
+            $pass = $_ENV['DB_PASSWORD'];
 
             try {
                 // Création de l'instance PDO avec options
